@@ -1,0 +1,45 @@
+{
+  "$comment": "Enrichment configuration. Copy to enriquecimiento.json. Prices are illustrative placeholders: set the rates of whatever model you configure, or leave them at 0 for offline/local models.",
+  "enrich_version": 1,
+  "provider": "mock",
+  "model": "mock-offline",
+  "models": {
+    "mock-offline": {
+      "input_usd_per_million": 0.0,
+      "output_usd_per_million": 0.0
+    },
+    "your-model-name": {
+      "input_usd_per_million": 0.0,
+      "output_usd_per_million": 0.0
+    }
+  },
+  "digest": {
+    "max_tokens": 8000,
+    "first_prompt_tokens": 800,
+    "user_prompt_tokens": 200,
+    "assistant_message_tokens": 600,
+    "latest_message_tokens": 400,
+    "tool_input_tokens": 100,
+    "error_tokens": 160,
+    "max_user_prompts": 100,
+    "max_tools": 40,
+    "max_files": 60,
+    "max_errors": 30,
+    "max_latest_messages": 6,
+    "max_children": 20
+  },
+  "generation": {
+    "max_output_tokens": 1600,
+    "temperature": 0.0,
+    "max_json_repairs": 1
+  },
+  "batch": {
+    "pilot_size": 10,
+    "min_messages": 3,
+    "max_cost_usd": 3.0
+  },
+  "redaction": {
+    "use_project_adapter": true,
+    "log_events": true
+  }
+}

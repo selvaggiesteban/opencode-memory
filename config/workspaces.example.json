@@ -1,0 +1,37 @@
+{
+  "$comment": "Tenant configuration. Copy to workspaces.json and edit BEFORE indexing: a mistake here breaks client/personal isolation. All values below are fictional examples.",
+  "policy": {
+    "cross_tenant": false,
+    "require_classification_for_clients": true,
+    "exclude_needs_review_from_search": true,
+    "redact_before_llm": true,
+    "redact_before_index": true
+  },
+  "workspaces": [
+    { "id": "personal", "kind": "personal", "name": "Personal projects" },
+    { "id": "client:acme", "kind": "client", "name": "Acme (example client)" },
+    { "id": "client:globex", "kind": "client", "name": "Globex (example client)" }
+  ],
+  "client_domains": {
+    "client:acme": ["acme.example.com"],
+    "client:globex": ["globex.example.com", "shop.globex.example.com"]
+  },
+  "personal_domains": ["example.org", "github.com"],
+  "project_defaults": {
+    "global": "personal"
+  },
+  "session_overrides": {
+    "_comment": "Manual decisions take priority over automatic classification.",
+    "ses_example000000000000000000": "personal"
+  },
+  "classification_rules": {
+    "min_domain_mentions": 2,
+    "on_multiple_clients": "keep_personal_and_link_same_client",
+    "on_no_match": "project_default",
+    "needs_review_if": "client_domain_conflict"
+  },
+  "exclusions": {
+    "session_ids": [],
+    "path_patterns": ["**/.env", "**/*.pem", "**/id_rsa*", "**/secrets/**"]
+  }
+}

@@ -1,0 +1,53 @@
+# --- Local data: never commit real transcripts, databases or reports ---
+data/
+reports/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Raw extracted material and generated analysis
+scripts/project_data/
+scripts/analysis/
+scripts/project_groups.json
+TASK_*.md
+
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+secrets/
+service.json
+
+# Real local configuration: only the documented examples are published
+config/workspaces.json
+config/enriquecimiento.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local debug leftovers
+ctx_debug.txt
+obj_debug.txt
+archive_backup.json
+*.out
+*.log

@@ -1,0 +1,18 @@
+{
+  "$comment": "Explicit, reviewable exceptions for the publishable-content auditor. Every entry must be a DOCUMENTED, SYNTHETIC example: a fake credential used by redaction tests or a placeholder in a docstring. Never add a real value here.",
+  "allowed_substrings": [
+    "sk-abcdefghijklmnopqrstuvwxyz1234",
+    "sk-live_123456789abcdef",
+    "ghp_12345678901234567890",
+    "xoxb-1234567890-abcdef",
+    "eyJabcdefghijk.abcdefghijk.abcdefghijk",
+    "AKIA1234567890ABCDEF",
+    "postgres://user:superpass@db.internal/memory",
+    "https://user:pass@example.com/db",
+    "scheme://username:password@host",
+    "Authorization: Bearer abcdefghi.jklmnopqr",
+    "señal",
+    "galería",
+    "Galería"
+  ]
+}

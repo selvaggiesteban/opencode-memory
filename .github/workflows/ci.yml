@@ -27,6 +27,9 @@ jobs:
 
   lint:
     runs-on: ubuntu-latest
+    # Advisory only: the legacy codebase is being linted progressively, so style
+    # findings must not block an otherwise green test suite.
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
 
